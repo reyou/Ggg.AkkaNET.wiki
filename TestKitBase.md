@@ -29,7 +29,8 @@
                 // TestKit-based probe which allows sending, reception and reply.
                 TestProbe probe = testKit.CreateTestProbe("test-probe");
                 IActorRef deviceActor = actorSystem.ActorOf(Device.Props("group", "device"));
-                deviceActor.Tell(new MainDevice.ReadTemperature(requestId: 42), probe.Ref);
+                IActorRef probeRef = probe.Ref;
+                deviceActor.Tell(new MainDevice.ReadTemperature(requestId: 42), probeRef);
                 RespondTemperature response = probe.ExpectMsg<RespondTemperature>();
                 response.RequestId.Should().Be(42);
                 response.Value.Should().BeNull();
