@@ -22,15 +22,14 @@
     {
         static void Main(string[] args)
         {
-
-            using (ActorSystem system = ActorSystem.Create("main-system"))
+            TestKit testKit = new TestKit();
+            ActorSystem actorSystem = testKit.Sys;
+            using (actorSystem)
             {
-
-                TestKitBase testKitBase = new TestKit(system);
                 // TestKit-based probe which allows sending, reception and reply.
-                TestProbe probe = testKitBase.CreateTestProbe(system, "test-probe");
-                IActorRef deviceActor = system.ActorOf(Device.Props("group", "device"));
-                deviceActor.Tell(new ReadTemperature(requestId: 42), probe.Ref);
+                TestProbe probe = testKit.CreateTestProbe("test-probe");
+                IActorRef deviceActor = actorSystem.ActorOf(Device.Props("group", "device"));
+                deviceActor.Tell(new MainDevice.ReadTemperature(requestId: 42), probe.Ref);
                 RespondTemperature response = probe.ExpectMsg<RespondTemperature>();
                 response.RequestId.Should().Be(42);
                 response.Value.Should().BeNull();
@@ -38,6 +37,7 @@
                 // Exit the system after ENTER is pressed
                 Console.ReadLine();
             }
+
         }
     }
 ```
