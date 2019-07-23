@@ -1,3 +1,8 @@
+### Install
+```
+$ install-package Akka
+$ install-package Akka.Remote
+```
 
 ***
 * https://getakka.net/
